@@ -98,6 +98,11 @@ static int kbleds_init(void)
     return 0;
 }
 
+static void sys_exit (void)
+{
+    kobject_put(example_kobject);
+}
+
 static int __init leds_init(void)
 {
     int error;
@@ -113,14 +118,9 @@ static int __init leds_init(void)
     return 0;
 }
 
-static void sys_exit (void)
-{
-    kobject_put(example_kobject);
-}
-
 static void kbleds_cleanup(void)
 {
-    del_timer_sync(&my_timer);
+    timer_delete_sync(&my_timer);
     (my_driver->ops->ioctl) (vc_cons[fg_console].d->port.tty, KDSETLED, RESTORE_LEDS);
 }
 
